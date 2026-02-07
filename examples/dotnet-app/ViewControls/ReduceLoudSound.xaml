@@ -1,0 +1,31 @@
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:ViveSound.Sdk.DemoApp.Components"
+             x:Class="ViveSound.Sdk.DemoApp.ViewControls.ReduceLoudSound">
+    <VerticalStackLayout 
+        Spacing="10"
+        HorizontalOptions="Center">
+
+        <controls:LabeledSwitcher x:Name="ReduceLoudSoundSwitch" 
+                                  Title="Reduce Loud Sound"
+                                  Toggled="ReduceLoudSoundSwitch_Toggled"/>
+
+        <VerticalStackLayout Spacing="2">
+            <Slider x:Name="ReductionSlider" 
+                    Minimum="0" 
+                    Maximum="40" 
+                    Value="20" 
+                    ValueChanged="ReductionSlider_ValueChanged"/>
+            <Grid>
+                <Label Text="Closer" 
+                    HorizontalOptions="Start" 
+                    FontSize="12" 
+                    Opacity="0.7"/>
+                <Label Text="Further Away" 
+                    HorizontalOptions="End" 
+                    FontSize="12" 
+                    Opacity="0.7"/>
+            </Grid>
+        </VerticalStackLayout>
+    </VerticalStackLayout>
+</ContentView>

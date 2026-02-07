@@ -1,0 +1,25 @@
+# build
+.pixi
+.task
+
+# golang
+go/vive-ctl
+go/vive-ctl.exe
+
+# dotnet
+*.cache
+*.suo
+*.user
+.vs/
+bin/
+obj/
+TestResults/
+
+# python
+*.pyc
+__pycache__/
+
+# temp
+Thumbs.db
+._*
+.DS_Store

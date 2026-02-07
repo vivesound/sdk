@@ -1,0 +1,68 @@
+version: '3'
+
+tasks:
+  default:
+    desc: Build, lint, and test Go components
+    aliases: [all]
+    cmds:
+      - task: tidy
+      - task: gen
+      - task: build
+      - task: lint
+      - task: test
+
+  tidy:
+    desc: Tidy Go modules
+    cmds:
+      - go mod tidy -v
+
+  gen:
+    desc: Generate Go sources
+    method: timestamp
+    sources:
+      - '../api/control_api/vive_engine.proto'
+      - '../api/VERSION.json'
+      - 'VERSION.json'
+      - '.mockery.yml'
+      - 'vsapi/*.go'
+      - 'vsctl/*.go'
+      - 'go.*'
+      - exclude: 'vsapi/*_string.go'
+    generates:
+      - 'internal/vsrpc/*.go'
+      - 'internal/vsmock/*.go'
+      - 'internal/vsbuild/version.go'
+      - 'vsapi/*_string.go'
+    cmds:
+      - go generate -x
+
+  build:
+    desc: Build Go packages and CLI
+    cmds:
+      - go build ./vsapi
+      - go build ./vsctl
+      - go build ./cmd/vive-ctl
+
+  lint:
+    desc: Lint Go code
+    cmds:
+      - golangci-lint run
+
+  test:
+    desc: Run Go tests
+    cmds:
+      - go run gotest.tools/gotestsum --hide-summary=skipped -f=dots -- -p=1 -timeout=5m ./vsapi
+      - go run gotest.tools/gotestsum --hide-summary=skipped -f=dots -- -p=1 -timeout=5m ./vsctl
+      - go run gotest.tools/gotestsum --hide-summary=skipped -f=dots -- -p=1 -timeout=5m ./cmd/vive-ctl/...
+
+  fmt:
+    desc: Format Go code
+    cmds:
+      - gofmt -w .
+
+  clean:
+    desc: Remove Go build artifacts and caches
+    cmds:
+      - go clean -cache -modcache -testcache
+      - rm -f cmd/vive-ctl/vive-ctl{{.EXE_EXT}}
+      - rm -f cmd/vive-ctl/vive-ctl.exe

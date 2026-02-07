@@ -1,0 +1,60 @@
+<Project>
+
+  <PropertyGroup Label="Language">
+ <RootNamespace>ViveSound.Sdk.Ctl.Tests</RootNamespace>
+    <LangVersion>12</LangVersion>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <PropertyGroup Label="Testing">
+    <IsTestProject>true</IsTestProject>
+    <IsPackable>false</IsPackable>
+    <UseMicrosoftTestingPlatformRunner>true</UseMicrosoftTestingPlatformRunner>
+    <TestingPlatformDotnetTestSupport>true</TestingPlatformDotnetTestSupport>
+    <TestingPlatformCaptureOutput>true</TestingPlatformCaptureOutput>
+  </PropertyGroup>
+
+  <PropertyGroup Label="Code Analysis">
+    <EnableNETAnalyzers>true</EnableNETAnalyzers>
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <NoWarn>$(NoWarn);CS1998;CA1822;CA1031;CA2007;CS0436;CA1001;CA1305</NoWarn>
+    <WarningsAsErrors>$(WarningsAsErrors);CA2016;CS8618;CS4014</WarningsAsErrors>
+  </PropertyGroup>
+
+  <PropertyGroup Label="Lock File">
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+  </PropertyGroup>
+
+  <ItemGroup Label="Dependencies">
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
+    <PackageReference Include="NUnit" Version="4.2.2" />
+    <PackageReference Include="NUnit3TestAdapter" Version="4.6.0" />
+    <PackageReference Include="FakeItEasy" Version="8.3.0" />
+    <PackageReference Include="Grpc.AspNetCore.Server" Version="2.70.0" />
+    <PackageReference Include="Grpc.Tools" Version="2.70.0">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Google.Protobuf" Version="3.28.3" />
+  </ItemGroup>
+
+  <ItemGroup Label="Tested Assembly">
+    <ProjectReference Include="../../ViveSound.Sdk.Ctl.csproj" />
+  </ItemGroup>
+
+  <ItemGroup Label="Test Files">
+    <Compile Include="../*.cs" />
+  </ItemGroup>
+
+  <ItemGroup Label="Protobuf Sources">
+    <Protobuf Include="../../../../api/control_api/vive_engine.proto"
+              ProtoRoot="../../../../api" GrpcServices="Server" Access="public" />
+  </ItemGroup>
+
+  <ItemGroup Label="Runtime Settings">
+    <None Include="appsettings.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

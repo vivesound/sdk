@@ -1,0 +1,60 @@
+version: "2"
+
+linters:
+  enable:
+    - dupword
+    - errcheck
+    - errorlint
+    - exhaustive
+    - exhaustruct
+    #- godoclint
+    - govet
+    - lll
+    - misspell
+    - protogetter
+    - recvcheck
+    - revive
+    - staticcheck
+  disable:
+    - unused
+
+  settings:
+    exhaustive:
+      check:
+        - switch
+        - map
+    exhaustruct:
+      allow-empty: true
+      exclude:
+        - '.+/vsctl.EngineClient'
+        - '.+/vsctl.EngineConfig'
+        - '.+/vsapi.EffectConfig'
+        - '.+/cobra.Command'
+        - '.+/vive-ctl/.+'
+    lll:
+      line-length: 95
+    revive:
+      rules:
+        - name: exported
+          arguments:
+            - disableStutteringCheck
+            - checkPublicInterface
+    staticcheck:
+      checks:
+        - all
+        - -ST*  # stylecheck
+        - -S*   # simple
+        - -QF*  # quickfix
+
+  exclusions:
+    presets: []
+    rules:
+      - path: "_test\\.go$"
+        linters:
+          - lll
+      - path: "^cmd/"
+        linters:
+          - revive
+      - path: "^internal/"
+        linters:
+          - revive

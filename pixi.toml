@@ -1,0 +1,83 @@
+[workspace]
+authors = ["ViveSound, LLC. <support@vivesound.com>"]
+name = "ViveSound SDK"
+channels = ["conda-forge"]
+platforms = ["osx-64", "osx-arm64", "linux-64"]
+
+[environments]
+dev = ["dev", "dotnet-10", "golang-23"]
+dotnet-8 = ["dotnet-8"]
+dotnet-10 = ["dotnet-10"]
+golang-23 = ["golang-23"]
+golang-25 = ["golang-25"]
+
+[activation.env]
+DOTNET_CLI_TELEMETRY_OPTOUT = "true"
+NET_SDK = "$CONDA_PREFIX/lib/dotnet/sdk"
+GOPATH = "$CONDA_PREFIX/gopath"
+GOBIN = "$CONDA_PREFIX/bin"
+GOCACHE = "$CONDA_PREFIX/gocache"
+GOMODCACHE = "$CONDA_PREFIX/gopath/pkg/mod"
+GOFLAGS = "-modcacherw"
+
+[dependencies]
+go-task = "~=3.48.0"
+protobuf = "~=3.20.3"
+
+[feature.dev.tasks.setup]
+depends-on = [
+  { task = "setup-dotnet", environment = "dev" },
+  { task = "setup-golang", environment = "dev" },
+]
+
+[feature.dotnet-8.dependencies]
+dotnet-sdk = "~=8.0.0"
+dotnet-aspnetcore = "~=8.0.0"
+
+[feature.dotnet-8.tasks.setup]
+depends-on = ["setup-dotnet"]
+
+[feature.dotnet-10.dependencies]
+dotnet-sdk = "~=10.0.0"
+dotnet-aspnetcore = "~=10.0.0"
+
+[feature.dotnet-10.tasks.setup]
+depends-on = ["setup-dotnet"]
+
+[tasks.setup-dotnet]
+cmd = "task setup:dotnet"
+
+[feature.golang-23.dependencies]
+go = "~=1.23.7"
+golangci-lint = "~=2.9.0"
+
+[feature.golang-23.target.osx-64.dependencies]
+clang_osx-arm64 = "~=12.0.0"
+
+[feature.golang-23.target.osx-arm64.dependencies]
+clang_osx-arm64 = "~=12.0.0"
+
+[feature.golang-23.target.linux-64.dependencies]
+gcc_linux-64 = "~=10.4.0"
+
+[feature.golang-23.tasks.setup]
+depends-on = ["setup-golang"]
+
+[feature.golang-25.dependencies]
+go = "~=1.25.0"
+golangci-lint = "~=2.9.0"
+
+[feature.golang-25.target.osx-64.dependencies]
+clang_osx-arm64 = "~=12.0.0"
+
+[feature.golang-25.target.osx-arm64.dependencies]
+clang_osx-arm64 = "~=12.0.0"
+
+[feature.golang-25.target.linux-64.dependencies]
+gcc_linux-64 = "~=10.4.0"
+
+[feature.golang-25.tasks.setup]
+depends-on = ["setup-golang"]
+
+[tasks.setup-golang]
+cmd = "task setup:golang"

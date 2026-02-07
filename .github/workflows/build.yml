@@ -1,0 +1,102 @@
+name: "Build"
+
+on:
+  workflow_dispatch:
+  pull_request:
+  push:
+    branches:
+      - prod
+      - main
+    tags:
+      - */v*
+
+jobs:
+  go:
+    name: go@${{ matrix.os }}-${{ matrix.env }}
+    runs-on: ${{ matrix.os }}
+
+    strategy:
+      matrix:
+        include:
+          - os: ubuntu-22.04
+            env: golang-23
+
+          - os: ubuntu-22.04
+            env: golang-25
+
+          - os: macos-26
+            env: golang-25
+
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+
+      - name: Setup pixi
+        uses: ./.github/actions/setup-pixi
+        with:
+          env: ${{ matrix.env }}
+
+      - name: Build and test
+        run: |
+          pixi run -e ${{ matrix.env }} task go
+
+  net:
+    name: net@${{ matrix.os }}-${{ matrix.env }}
+    runs-on: ${{ matrix.os }}
+
+    strategy:
+      matrix:
+        include:
+          - os: ubuntu-22.04
+            env: dotnet-8
+
+          - os: ubuntu-22.04
+            env: dotnet-10
+
+          - os: macos-26
+            env: dotnet-10
+
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+
+      - name: Setup pixi
+        uses: ./.github/actions/setup-pixi
+        with:
+          env: ${{ matrix.env }}
+
+      - name: Build and test
+        run: |
+          pixi run -e ${{ matrix.env }} task net
+
+  dotnet-app:
+    name: dotnet-app@${{ matrix.os }}-${{ matrix.env }}
+    runs-on: ${{ matrix.os }}
+
+    strategy:
+      matrix:
+        include:
+          - os: macos-26
+            env: dotnet-10
+
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+
+      - name: Setup pixi
+        uses: ./.github/actions/setup-pixi
+        with:
+          env: ${{ matrix.env }}
+
+      - name: Build and test
+        run: |
+          pixi run -e ${{ matrix.env }} task examples:dotnet-app

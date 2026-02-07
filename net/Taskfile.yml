@@ -1,0 +1,54 @@
+version: '3'
+
+vars:
+  TFM:
+    sh: |
+      v=$(dotnet --version | cut -d. -f1)
+      if [ "$v" -ge 10 ]; then
+        echo Net10.0
+      else
+        echo Net8.0
+      fi
+
+tasks:
+  default:
+    desc: Build and test .NET components
+    aliases: [all]
+    cmds:
+      - task: restore
+      - task: build
+      - task: test
+
+  update:
+    desc: Update .NET dependency lock files
+    cmds:
+      - dotnet restore --force-evaluate ViveSound.Sdk.Ctl/ViveSound.Sdk.Ctl.csproj
+      - dotnet restore --force-evaluate ViveSound.Sdk.Ctl/Tests/{{.TFM}}/ViveSound.Sdk.Ctl.Tests.{{.TFM}}.csproj
+
+  restore:
+    desc: Restore .NET dependencies
+    cmds:
+      - dotnet restore --locked-mode ViveSound.Sdk.Ctl/ViveSound.Sdk.Ctl.csproj
+      - dotnet restore --locked-mode ViveSound.Sdk.Ctl/Tests/{{.TFM}}/ViveSound.Sdk.Ctl.Tests.{{.TFM}}.csproj
+
+  build:
+    desc: Build .NET projects
+    cmds:
+      - dotnet build --nologo --no-restore ViveSound.Sdk.Ctl/ViveSound.Sdk.Ctl.csproj
+      - dotnet build --nologo --no-restore ViveSound.Sdk.Ctl/Tests/{{.TFM}}/ViveSound.Sdk.Ctl.Tests.{{.TFM}}.csproj
+
+  test:
+    desc: Run .NET tests
+    cmds:
+      - dotnet test -v:q --nologo --no-restore --no-build --blame-hang --blame-hang-timeout 5m ViveSound.Sdk.Ctl/Tests/{{.TFM}}/ViveSound.Sdk.Ctl.Tests.{{.TFM}}.csproj
+
+  clean:
+    desc: Remove .NET build artifacts
+    cmds:
+      - rm -rf ViveSound.Sdk.Ctl/bin ViveSound.Sdk.Ctl/obj ViveSound.Sdk.Ctl/Tests/*/bin ViveSound.Sdk.Ctl/Tests/*/obj
+
+  fmt:
+    desc: Format .NET code
+    cmds:
+      - dotnet format --no-restore ViveSound.Sdk.Ctl/ViveSound.Sdk.Ctl.csproj
+      - dotnet format --no-restore ViveSound.Sdk.Ctl/Tests/{{.TFM}}/ViveSound.Sdk.Ctl.Tests.{{.TFM}}.csproj

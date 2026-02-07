@@ -1,0 +1,16 @@
+template: testify
+formatter: gofmt
+
+log-level: warn
+include-auto-generated: true
+
+packages:
+  vivesound.com/sdk/go/internal/vsrpc:
+    config:
+      dir: internal/vsmock
+      filename: mock_engine.go
+      pkgname: vsmock
+    interfaces:
+      VsEngineServer:
+        config:
+          structname: MockEngine

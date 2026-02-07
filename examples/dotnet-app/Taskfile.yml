@@ -1,0 +1,44 @@
+version: '3'
+
+tasks:
+  default:
+    desc: Build the .NET app example
+    aliases: [all]
+    platforms: [darwin]
+    cmds:
+      - task: workload
+      - task: restore
+      - task: build
+
+  update:
+    desc: Update example dependency lock files
+    platforms: [darwin]
+    cmds:
+      - dotnet restore --force-evaluate ViveSound.Sdk.DemoApp.sln
+
+  workload:
+    desc: Restore .NET MAUI workloads
+    platforms: [darwin]
+    sources:
+      - '*.csproj'
+      - '*.sln'
+    cmds:
+      - dotnet workload restore -v=minimal ViveSound.Sdk.DemoApp.sln
+
+  restore:
+    desc: Restore example dependencies
+    platforms: [darwin]
+    cmds:
+      - dotnet restore --locked-mode ViveSound.Sdk.DemoApp.sln
+
+  build:
+    desc: Build the .NET app example
+    platforms: [darwin]
+    cmds:
+      - dotnet build --nologo --no-restore ViveSound.Sdk.DemoApp.sln
+
+  clean:
+    desc: Remove example build artifacts
+    platforms: [darwin]
+    cmds:
+      - rm -rf bin obj

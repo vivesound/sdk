@@ -1,0 +1,69 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup Label="Language and Runtime">
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>ViveSound.Sdk.Ctl</RootNamespace>
+    <LangVersion>12</LangVersion>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <PropertyGroup Label="Code Analysis">
+    <EnableNETAnalyzers>true</EnableNETAnalyzers>
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1573;CS1998;CA1822;CA1031;CA1848</NoWarn>
+    <WarningsAsErrors>$(WarningsAsErrors);CA2016;CA2007;CS1591;CS8618;CS4014;CS8604</WarningsAsErrors>
+  </PropertyGroup>
+
+  <PropertyGroup Label="Assembly Attributes">
+    <Company>ViveSound, LLC</Company>
+    <Product>ViveSound SDK</Product>
+    <AssemblyTitle>ViveSound.Sdk.Ctl</AssemblyTitle>
+    <Description>C# library for ViveEngine control interface.</Description>
+    <Version>
+      $([System.Text.RegularExpressions.Regex]::Match(
+        $([System.IO.File]::ReadAllText('$(MSBuildProjectDirectory)/../VERSION.json')),
+        '"version"\s*:\s*"([^"]+)"'
+      ).Groups[1].Value)
+    </Version>
+  </PropertyGroup>
+
+  <Target Name="ValidateVersion" BeforeTargets="BeforeBuild">
+    <Error Condition="'$(Version)' == ''" Text="Failed to read version from VERSION.json." />
+  </Target>
+
+  <PropertyGroup Label="NuGet Attributes">
+    <Authors>ViveSound, LLC</Authors>
+    <PackageId>ViveSound.Sdk.Ctl</PackageId>
+  </PropertyGroup>
+
+  <PropertyGroup Label="Lock File">
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+  </PropertyGroup>
+
+  <ItemGroup Label="Dependencies">
+    <PackageReference Include="Google.Protobuf" Version="3.28.3" />
+    <PackageReference Include="Grpc.Net.Client" Version="2.70.0" />
+    <PackageReference Include="Grpc.Tools" Version="2.70.0">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="8.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="8.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Options" Version="8.0.0" />
+  </ItemGroup>
+
+  <ItemGroup Label="Protobuf Definitions">
+    <Protobuf Include="../../api/control_api/vive_engine.proto"
+              ProtoRoot="../../api" GrpcServices="Client" Access="internal" />
+  </ItemGroup>
+
+  <ItemGroup Label="Tests">
+    <Compile Remove="Tests/**/*.cs" />
+    <InternalsVisibleTo Include="ViveSound.Sdk.Ctl.Tests.Net8.0" />
+    <InternalsVisibleTo Include="ViveSound.Sdk.Ctl.Tests.Net10.0" />
+  </ItemGroup>
+
+</Project>

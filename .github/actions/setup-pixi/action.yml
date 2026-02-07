@@ -1,0 +1,95 @@
+name: "Setup build environment"
+description: "Install pixi and setup specified pixi environment"
+
+inputs:
+  env:
+    required: true
+  dir:
+    required: false
+    default: ""
+
+runs:
+  using: "composite"
+  steps:
+    - name: Export variables
+      shell: bash
+      run: |
+        echo "PIXI_VERSION=v0.72.1" >> $GITHUB_ENV
+
+    - name: Cache pixi
+      uses: actions/cache@cdf6c1fa76f9f475f3d7449005a359c84ca0f306 # v5.0.3
+      with:
+        path: ${{ runner.temp }}/pixi-installer
+        key: pixi-${{ runner.os }}-${{ env.PIXI_VERSION }}
+
+    - name: Install pixi (Linux)
+      if: runner.os == 'Linux'
+      working-directory: ${{ runner.temp }}
+      shell: bash
+      env:
+        archive: pixi-x86_64-unknown-linux-musl.tar.gz
+        checksum: 35737cf0b374f4741fb17bf9aa40ca4b116c2054ff2b6a4bc2cdb394c1582de1
+      run: |
+        mkdir -p pixi-installer
+        [ -f pixi-installer/pixi.tar.gz ] || wget -O pixi-installer/pixi.tar.gz \
+          https://github.com/prefix-dev/pixi/releases/download/${{ env.PIXI_VERSION }}/${{ env.archive }}
+        echo "${{ env.checksum }} pixi-installer/pixi.tar.gz" \
+          | sha256sum -c \
+          || exit 1
+        sudo tar -C /usr/local/bin -xvf pixi-installer/pixi.tar.gz
+
+    - name: Install pixi (macOS)
+      if: runner.os == 'macOS'
+      working-directory: ${{ runner.temp }}
+      shell: bash
+      env:
+        archive: pixi-aarch64-apple-darwin.tar.gz
+        checksum: 3a00ce9e4e6005e8de9d0de2b04c316793a5728ae0c7816239c215101739e655
+      run: |
+        mkdir -p pixi-installer
+        [ -f pixi-installer/pixi.tar.gz ] || curl -fsSL -o pixi-installer/pixi.tar.gz \
+          https://github.com/prefix-dev/pixi/releases/download/${{ env.PIXI_VERSION }}/${{ env.archive }}
+        echo "${{ env.checksum }}  pixi-installer/pixi.tar.gz" \
+          | shasum -a 256 -c \
+          || exit 1
+        sudo tar -C /usr/local/bin -xvf pixi-installer/pixi.tar.gz
+
+    - name: Install pixi (Windows)
+      if: runner.os == 'Windows'
+      shell: pwsh
+      env:
+        archive: pixi-x86_64-pc-windows-msvc.zip
+        checksum: 9027ddc37c5a625499bdbfe2d1547d5a6dafe4a4f910ff102042933204b2d84b
+      run: |
+        $installerDir = "$env:RUNNER_TEMP\pixi-installer"
+        New-Item -ItemType Directory -Force -Path $installerDir | Out-Null
+        $zipPath = "$installerDir\pixi.zip"
+        if (-not (Test-Path $zipPath)) {
+          Invoke-WebRequest -Uri "https://github.com/prefix-dev/pixi/releases/download/${{ env.PIXI_VERSION }}/${{ env.archive }}" -OutFile $zipPath
+        }
+        $hash = (Get-FileHash -Algorithm SHA256 $zipPath).Hash.ToLower()
+        if ($hash -ne "${{ env.checksum }}") {
+          Write-Error "Checksum mismatch: expected ${{ env.checksum }}, got $hash"
+          exit 1
+        }
+        $binDir = "$env:RUNNER_TEMP\pixi-bin"
+        Expand-Archive -Path $zipPath -DestinationPath $binDir -Force
+        Add-Content -Path $env:GITHUB_PATH -Value $binDir
+
+    - name: Cache environment
+      uses: actions/cache@cdf6c1fa76f9f475f3d7449005a359c84ca0f306 # v5.0.3
+      with:
+        path: .pixi
+        key: env-${{ runner.os }}-${{ inputs.env }}-${{ hashFiles('pixi.*') }}
+        restore-keys: |
+          ${{ runner.os }}-${{ inputs.env }}-
+
+    - name: Install environment
+      shell: bash
+      run: |
+        pixi install ${{ inputs.dir != '' && format('-m {0}', inputs.dir) || '' }} -e ${{ inputs.env }}
+
+    - name: Setup environment
+      shell: bash
+      run: |
+        pixi run ${{ inputs.dir != '' && format('-m {0}', inputs.dir) || '' }} -e ${{ inputs.env }} setup

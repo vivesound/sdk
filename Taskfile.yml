@@ -1,0 +1,78 @@
+version: '3'
+
+includes:
+  go:
+    taskfile: ./go/Taskfile.yml
+    dir: ./go
+
+  net:
+    taskfile: ./net/Taskfile.yml
+    dir: ./net
+
+  examples:dotnet-app:
+    taskfile: ./examples/dotnet-app/Taskfile.yml
+    dir: ./examples/dotnet-app
+
+tasks:
+  default:
+    desc: Build, lint, and test all components
+    aliases: [all]
+    cmds:
+      - task: go
+      - task: net
+      - task: examples
+
+  go:
+    desc: Build, lint, and test Go components
+    cmds:
+      - task: go:default
+
+  net:
+    desc: Build and test .NET components
+    cmds:
+      - task: net:default
+
+  examples:
+    desc: Build all examples
+    cmds:
+      - task: examples:dotnet-app
+
+  examples:dotnet-app:
+    desc: Build the .NET app example
+    cmds:
+      - task: examples:dotnet-app:default
+
+  fmt:
+    desc: Format all code
+    cmds:
+      - task: go:fmt
+      - task: net:fmt
+
+  clean:
+    desc: Remove build artifacts
+    cmds:
+      - task: go:clean
+      - task: net:clean
+      - task: examples:dotnet-app:clean
+
+  clobber:
+    desc: Remove build artifacts and local tool caches
+    cmds:
+      - task: clean
+      - rm -rf .pixi
+      - rm -rf .task
+
+  setup:dotnet:
+    desc: Prepare the .NET toolchain
+    cmds:
+      - cmd: |
+         codesign -s - --force "$(which dotnet)"
+         set -- "$NET_SDK"/*/Roslyn/bincore/csc
+         if [ -f "$1" ]; then
+           codesign -s - --force "$1"
+         fi
+        platforms: [darwin]
+
+  setup:golang:
+    desc: Prepare the Go toolchain
+    cmds:

@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:ViveSound.Sdk.DemoApp.ViewControls"
+             xmlns:components="clr-namespace:ViveSound.Sdk.DemoApp.Components"
+             x:Class="ViveSound.Sdk.DemoApp.MainPage"
+             Shell.NavBarIsVisible="False">
+
+    <Grid RowDefinitions="Auto,*">
+
+        <components:ConnectionIndicator
+            Grid.Row="0"
+            Margin="28,16"
+            HorizontalOptions="Start"
+            VerticalOptions="Start" />
+
+        <HorizontalStackLayout
+            Grid.Row="1"
+            Spacing="40"
+            Padding="28,0"
+            VerticalOptions="Center">
+
+            <controls:OutputProcessingBlock />
+
+            <BoxView
+                WidthRequest="1"
+                BackgroundColor="Gray"
+                VerticalOptions="Fill" />
+
+            <controls:InputProcessingBlock />
+
+        </HorizontalStackLayout>
+
+    </Grid>
+
+</ContentPage>
