@@ -21,6 +21,7 @@ type cmdManual struct {
 	*cobra.Command
 
 	format string
+	title  string
 }
 
 func newCmdManual() *cmdManual {
@@ -33,6 +34,7 @@ func newCmdManual() *cmdManual {
 
 Writes a single document covering all commands to standard output. Use --format
 markdown (the default) for documentation, or --format troff for a man page.
+Use --title to override the document title.
 
 Example:
 
@@ -45,6 +47,9 @@ Example:
 	c.Flags().StringVarP(&c.format,
 		"format", "f", manualFormatMarkdown,
 		"output format: markdown or troff")
+	c.Flags().StringVarP(&c.title,
+		"title", "t", "",
+		"document title")
 
 	return c
 }
@@ -76,7 +81,7 @@ func (c *cmdManual) run(cmd *cobra.Command) error {
 		Name:             root.Name(),
 		Date:             "",
 		Language:         "",
-		Header:           "",
+		Header:           c.title,
 		Footer:           "",
 		ShortDescription: "",
 		LongDescription:  "",
