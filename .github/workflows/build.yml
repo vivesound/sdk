@@ -5,10 +5,10 @@ on:
   pull_request:
   push:
     branches:
-      - prod
-      - main
+      - 'prod'
+      - 'main'
     tags:
-      - */v*
+      - '*/v*'
 
 jobs:
   go:
