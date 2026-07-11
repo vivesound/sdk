@@ -19,7 +19,8 @@ Features added on top of gRPC:
 
 ## Documentation
 
-- [.NET library reference](https://docs.vivesound.com/reference/dev-libraries/dotnet-client-library/)
+- [.NET client library (ViveSound.Sdk.Ctl)](https://docs.vivesound.com/reference/dev-libraries/dotnet-client-library/)
+- [.NET client exceptions](https://docs.vivesound.com/reference/dev-libraries/dotnet-client-exceptions/)
 - [Step-by-step tutorial](https://docs.vivesound.com/guides/app-integration/dotnet-demo-tutorial/)
 
 ## Quick start
