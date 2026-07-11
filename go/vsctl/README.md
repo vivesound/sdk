@@ -18,7 +18,9 @@ Features added on top of gRPC:
 
 ## Documentation
 
-- [Go library reference](https://docs.vivesound.com/reference/dev-libraries/go-client-library/)
+- [Go client library (vsctl)](https://docs.vivesound.com/reference/dev-libraries/go-client-library/)
+- [Go client API definitions (vsapi)](https://docs.vivesound.com/reference/dev-libraries/go-client-definitions/)
+- [Go client error codes](https://docs.vivesound.com/reference/dev-libraries/go-client-errors/)
 
 ## Quick start
 
