@@ -1,6 +1,6 @@
 # Changelog
 
-## API specifications [1.1.92](https://github.com/vivesound/sdk/releases/tag/api/v1.1.92) - 5 Jul 2026
+## API specifications [1.2.0](https://github.com/vivesound/sdk/releases/tag/api/v1.2.0) - 12 Jul 2026
 
 ### vive_engine.proto
 
@@ -10,13 +10,13 @@
 
 * Initial release
 
-## .NET components [1.1.92](https://github.com/vivesound/sdk/releases/tag/net/v1.1.92) - 5 Jul 2026
+## .NET components [1.2.0](https://github.com/vivesound/sdk/releases/tag/net/v1.2.0) - 12 Jul 2026
 
 ### ViveSound.Sdk.Ctl
 
 * Initial release
 
-## Go components [1.1.92](https://github.com/vivesound/sdk/releases/tag/go/v1.1.92) - 5 Jul 2026
+## Go components [1.2.0](https://github.com/vivesound/sdk/releases/tag/go/v1.2.0) - 12 Jul 2026
 
 ### vsctl
 

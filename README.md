@@ -16,7 +16,7 @@ This SDK provides open-source client-side components for application integration
   <tr>
     <td>Version</td>
     <td>
-      <!-- VERSION: api/VERSION.json --> 1.1.92
+      <!-- VERSION: api/VERSION.json --> 1.2.0
     </td>
   </tr>
 </table>
