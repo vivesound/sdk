@@ -103,7 +103,7 @@ The SDK consists of three independently versioned modules:
 
 Each module has its own release cycle and Git tags. Modules are usually released individually within a short time frame.
 
-Bith engine and SDK use [Semantic Versioning](https://semver.org/) with 3 components: `major.minor.patch`.
+Both engine and SDK use [Semantic Versioning](https://semver.org/) with 3 components: `major.minor.patch`.
 
 * Major is increased for a new generation that is not compatible with the previous one.
 * Minor is increased when new features are added.
@@ -133,13 +133,13 @@ When the minor version changes, there are two update paths:
 
 ## Git tags
 
-SDK modules are versioned independently, so each module uses its own Git tag prefix. Instead of a single `v1.0.0` tag for the whole SDK, releases are tagged per module.
+SDK modules are versioned independently, so each module uses its own Git tag prefix. Instead of a single `v1.2.3` tag for the whole SDK, releases are tagged per module.
 
 | Module             | Tag format   |
 |--------------------|--------------|
-| API specifications | `api/v1.0.0` |
-| Go components      | `go/v1.0.0`  |
-| .NET components    | `net/v1.0.0` |
+| API specifications | `api/v1.2.3` |
+| .NET components    | `net/v1.2.3` |
+| Go components      | `go/v1.2.3`  |
 
 ## Changelog
 

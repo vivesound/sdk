@@ -23,6 +23,7 @@ Repository structure
   - `plugin_api/` - C header for native plugin development
 - `go/` - Go components
   - `vsctl/` - Go client library for ViveEngine control interface
+  - `vsapi/` - Go client API definitions (DTOs)
   - `cmd/vive-ctl/` - CLI tool for ViveEngine control interface
 - `net/` - .NET components
   - `ViveSound.Sdk.Ctl/` - C# client library for ViveEngine control interface
@@ -256,26 +257,28 @@ Markdown files
 
 - In Markdown files, avoid hard breaks and manual line wrapping. Write each paragraph as a single long line and let the renderer wrap it.
 
+README files
+------------
+
+- When components are added, removed, or renamed, update README.md in all affected parent directories yup to the project root. Also update AGENTS.md in project root.
+
 Commit and PR messages
 ----------------------
 
 The same rules apply to both commit subjects and pull request titles.
 
-- Compose a one-line subject under 70 characters. Use imperative mood.
-  Summarize the overall change. No trailing period.
+- Compose a one-line subject under 70 characters. Use imperative mood. Summarize the overall change. No trailing period.
 
 - Subject should have form: `<component>: <Description>`.
 
-- Identify `<component>` using the first element of the relevant path,
-  e.g.: `api`, `net`, `go`, `examples`.
+- Identify `<component>` using the first element of the relevant path, e.g.: `api`, `net`, `go`, `examples`.
 
-- Summarize the dominant logical change only.
-  Do not enumerate multiple small changes.
+- Summarize the dominant logical change only. Do not enumerate multiple small changes.
 
 - Do not include a message body.
 
 - Example:
 
     ```
-    go: Add sub-command 'foo'
+    go: Add command 'vive-ctl foo'
     ```
